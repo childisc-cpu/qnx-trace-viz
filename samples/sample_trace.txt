@@ -1,0 +1,295 @@
+TRACE_CYCLES_PER_SEC:: 2648529944
+TRACE_TRACELOGGER_ARGS:: tracelogger -w -s 3 -f /tmp/rt_demo.kev
+t:0x128a000109 CPU:00 PROC            :PROCCREATE_NAME    pid:1
+    pid:1
+    name procnto-smp
+t:0x128a000212 CPU:00 PROC            :PROCCREATE_NAME    pid:4096
+    pid:4096
+    name system/bin/data_server
+t:0x128a00031b CPU:00 PROC            :PROCCREATE_NAME    pid:725013
+    pid:725013
+    name system/bin/rt_demo
+t:0x128a000423 CPU:00 PROC            :PROCTHREAD_NAME    pid:1 tid:1
+    pid:1
+    tid:1
+    name idle
+t:0x128a0004a8 CPU:00 PROC            :PROCTHREAD_NAME    pid:1 tid:2
+    pid:1
+    tid:2
+    name idle
+t:0x128a00052c CPU:00 PROC            :PROCTHREAD_NAME    pid:4096 tid:1
+    pid:4096
+    tid:1
+    name data_server
+t:0x128a0005b1 CPU:00 PROC            :PROCTHREAD_NAME    pid:4096 tid:2
+    pid:4096
+    tid:2
+    name data_server_rx
+t:0x128a000635 CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:1
+    pid:725013
+    tid:1
+    name main
+t:0x128a0006ba CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:2
+    pid:725013
+    tid:2
+    name rt_periodic
+t:0x128a00073e CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:3
+    pid:725013
+    tid:3
+    name rt_load
+t:0x128a0007c2 CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:4
+    pid:725013
+    tid:4
+    name inv_low
+t:0x128a000847 CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:5
+    pid:725013
+    tid:5
+    name inv_med
+t:0x128a0008cb CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:6
+    pid:725013
+    tid:6
+    name inv_high
+t:0x128a000950 CPU:00 PROC            :PROCTHREAD_NAME    pid:725013 tid:7
+    pid:725013
+    tid:7
+    name rcv_monitor
+t:0x128a0014b1 CPU:00 THREAD          :THCREATE           pid:1 tid:1 priority:0 policy:1
+t:0x128a0015ba CPU:00 THREAD          :THCREATE           pid:1 tid:2 priority:0 policy:1
+t:0x128a0016c3 CPU:00 THREAD          :THCREATE           pid:4096 tid:1 priority:10 policy:2
+t:0x128a0017cc CPU:00 THREAD          :THCREATE           pid:4096 tid:2 priority:45 policy:1
+t:0x128a0018d4 CPU:00 THREAD          :THCREATE           pid:725013 tid:1 priority:10 policy:2
+t:0x128a0019dd CPU:00 THREAD          :THCREATE           pid:725013 tid:2 priority:30 policy:1
+t:0x128a001ae6 CPU:00 THREAD          :THCREATE           pid:725013 tid:3 priority:20 policy:2
+t:0x128a001bef CPU:00 THREAD          :THCREATE           pid:725013 tid:4 priority:10 policy:2
+t:0x128a001cf8 CPU:00 THREAD          :THCREATE           pid:725013 tid:5 priority:20 policy:2
+t:0x128a001e01 CPU:00 THREAD          :THCREATE           pid:725013 tid:6 priority:40 policy:1
+t:0x128a001f0a CPU:00 THREAD          :THCREATE           pid:725013 tid:7 priority:50 policy:1
+t:0x128a006775 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128a006776 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128a0071ce CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x128a0071cf CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x128a007c26 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x128a00867f CPU:00 THREAD          :THNANOSLEEP        pid:4096 tid:2 priority:45 policy:1
+t:0x128a008680 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128a0090d7 CPU:00 THREAD          :THRUNNING          pid:725013 tid:1 priority:10 policy:2
+t:0x128a009b30 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x128a00a588 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x128a00afe1 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:4 priority:10 policy:2
+t:0x128a00ba3a CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:5 priority:20 policy:2
+t:0x128a00c492 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:6 priority:40 policy:1
+t:0x128a00ceeb CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:7 priority:50 policy:1
+t:0x128a1434e9 CPU:00 THREAD          :THJOIN             pid:725013 tid:1 priority:10 policy:2
+t:0x128a1434ea CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128a793d76 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x128a793d77 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x128a79a4eb CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x128adead78 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x128adead79 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x128af27093 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128af27aec CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x128af68581 CPU:00 KERCALL         :KER_MSG_READV      pid:4096 tid:1
+t:0x128b009ff5 CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x128b06afd5 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x128b0aba6a CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128b942233 CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x128b942234 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128b94f11e CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x128ba110dd CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x128ba17852 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128be4f5d7 CPU:00 THREAD          :THREADY            pid:4096 tid:2 priority:45 policy:1
+t:0x128be4f5d8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128be55d4d CPU:00 THREAD          :THRUNNING          pid:4096 tid:2 priority:45 policy:1
+t:0x128bf92ac0 CPU:01 INTR            :INTR_INTERRUPT     intr:0x00
+t:0x128c0d5fa9 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x128c0d5faa CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x128c0dc71f CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x128c35c97b CPU:00 THREAD          :THNANOSLEEP        pid:4096 tid:2 priority:45 policy:1
+t:0x128c37cec6 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128c72cfab CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x128c72cfac CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x128cd7666a CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128cd770c3 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x128ce595cc CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x128ceba5ac CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x128cefb041 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128d284467 CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x128d284468 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128d291351 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x128d353310 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x128d359a86 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128d50ae39 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x128d510b56 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x128d5115ae CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x128d64e322 CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x128d65403f CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x128d654a97 CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x128d6cf84c CPU:01 THREAD          :THMUTEX            pid:725013 tid:6 priority:40 policy:1
+t:0x128d6d5fc1 CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x128d79180b CPU:01 THREAD          :THREADY            pid:725013 tid:5 priority:20 policy:2
+t:0x128d797528 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x128d797f80 CPU:01 THREAD          :THRUNNING          pid:725013 tid:5 priority:20 policy:2
+t:0x128df25581 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:5 priority:20 policy:2
+t:0x128df2bcf6 CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x128e068a6a CPU:01 THREAD          :THREADY            pid:725013 tid:7 priority:50 policy:1
+t:0x128e068a6b CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:4 priority:10 policy:2
+t:0x128e06f1df CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x128e075954 CPU:01 THREAD          :THRUNNING          pid:725013 tid:7 priority:50 policy:1
+t:0x128e432924 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:7 priority:50 policy:1
+t:0x128e43909a CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x128e53baee CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:6 priority:40 policy:1
+t:0x128e575e0d CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x128ebc669a CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x128ebc669b CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128ebd3585 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x128ebe6be5 CPU:00 KERCALL         :KER_CLOCK_TIME     pid:725013 tid:2
+t:0x128ec95544 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x128ec9bcb9 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128f3599b8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x128f35a410 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x128f43c91a CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x128f49d8f9 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x128f4e4b03 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x128fd74b58 CPU:01 THREAD          :THREADY            pid:725013 tid:5 priority:20 policy:2
+t:0x128fd74b59 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x128fd7b2cd CPU:01 THREAD          :THRUNNING          pid:725013 tid:5 priority:20 policy:2
+t:0x129013ea13 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:5 priority:20 policy:2
+t:0x129017f4a8 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x12905088ce CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x12905088cf CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x12905157b8 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x12905d7777 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x12905ddeed CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1290a15219 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1290a15c72 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x1290a15c73 CPU:01 INTR            :INTR_INTERRUPT     intr:0x01
+t:0x1290af817b CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x1290b5915b CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x1290bda685 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1291e4ab01 CPU:00 THREAD          :THREADY            pid:4096 tid:2 priority:45 policy:1
+t:0x1291e4ab02 CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x1291e4ab03 CPU:01 THREAD          :THREADY            pid:725013 tid:7 priority:50 policy:1
+t:0x1291e4ab04 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1291e4ab05 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1291e51276 CPU:00 THREAD          :THRUNNING          pid:4096 tid:2 priority:45 policy:1
+t:0x1291e51277 CPU:01 THREAD          :THRUNNING          pid:725013 tid:7 priority:50 policy:1
+t:0x1291e6b04c CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x12922d697b CPU:00 THREAD          :THNANOSLEEP        pid:4096 tid:2 priority:45 policy:1
+t:0x12922d697c CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:7 priority:50 policy:1
+t:0x12922dd0f0 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x12922e3866 CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x129239f0af CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x12923d93cf CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x12928647f0 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1292865249 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x12928a5cde CPU:00 KERCALL         :KER_SYNC_SEMWAIT   pid:4096 tid:1
+t:0x12929340f3 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x1292947752 CPU:00 THREAD          :THSEM              pid:4096 tid:1 priority:10 policy:2
+t:0x1292967c9d CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x12929a8732 CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x12929e91c7 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x12929e91c8 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1292c2f104 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x1292c2f105 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1292c35879 CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x1293286106 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x12932c0426 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x129378cd35 CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x129378cd36 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1293799c1f CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x129385bbde CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x1293862354 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1293a13707 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1293a13708 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x1293a19e7c CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x1293b56bf0 CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x1293b5c90c CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x1293b5d365 CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x1293bd811a CPU:01 THREAD          :THMUTEX            pid:725013 tid:6 priority:40 policy:1
+t:0x1293bde88f CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x1293c9a0d9 CPU:01 THREAD          :THREADY            pid:725013 tid:5 priority:20 policy:2
+t:0x1293c9fdf5 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x1293ca084e CPU:01 THREAD          :THRUNNING          pid:725013 tid:5 priority:20 policy:2
+t:0x129442de4e CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:5 priority:20 policy:2
+t:0x12944345c4 CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x1294571337 CPU:01 THREAD          :THREADY            pid:725013 tid:7 priority:50 policy:1
+t:0x1294571338 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:4 priority:10 policy:2
+t:0x1294577aad CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x129457e222 CPU:01 THREAD          :THRUNNING          pid:725013 tid:7 priority:50 policy:1
+t:0x12946b3dc8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x12946b4820 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x1294796d2a CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x12947f7d09 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x129483879e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x129493b1f2 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:7 priority:50 policy:1
+t:0x1294941968 CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x1294a443bc CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:6 priority:40 policy:1
+t:0x1294a7e6db CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x1294d050ad CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x1294d050ae CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1294d0b822 CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x12950cef68 CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x12950cef69 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x12950dbe53 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x129519de12 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x12951a4587 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x129535c0af CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x12953963cf CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x12955dc30c CPU:00 INTR            :INTR_TIMER         intr:0x00
+t:0x129571f7f5 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x129571f7f6 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1295725f6a CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x1295ae96b0 CPU:00 THREAD          :THREADY            pid:4096 tid:2 priority:45 policy:1
+t:0x1295ae96b1 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1295aefe25 CPU:00 THREAD          :THRUNNING          pid:4096 tid:2 priority:45 policy:1
+t:0x1295d767f7 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x1295db0b17 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x1295ff6a54 CPU:00 THREAD          :THNANOSLEEP        pid:4096 tid:2 priority:45 policy:1
+t:0x1295ff6a55 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1295ff6a56 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x1295ffd1c9 CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x12960374e9 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x12960f94a8 CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x12960ff1c4 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x12960ffc1d CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x129617a9d2 CPU:01 THREAD          :THMUTEX            pid:725013 tid:6 priority:40 policy:1
+t:0x1296181147 CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x129627d426 CPU:01 THREAD          :THREADY            pid:725013 tid:5 priority:20 policy:2
+t:0x1296283142 CPU:01 THREAD          :THREADY            pid:725013 tid:4 priority:10 policy:2
+t:0x1296283b9b CPU:01 THREAD          :THRUNNING          pid:725013 tid:5 priority:20 policy:2
+t:0x129650339f CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1296503df8 CPU:00 THREAD          :THRUNNING          pid:4096 tid:1 priority:10 policy:2
+t:0x1296503df9 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:5 priority:20 policy:2
+t:0x129650a56d CPU:01 THREAD          :THRUNNING          pid:725013 tid:4 priority:10 policy:2
+t:0x12965e6301 CPU:00 THREAD          :THREPLY            pid:4096 tid:1 priority:10 policy:2
+t:0x12966472e1 CPU:00 THREAD          :THRECEIVE          pid:4096 tid:1 priority:10 policy:2
+t:0x12966472e2 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:4 priority:10 policy:2
+t:0x129664da56 CPU:01 THREAD          :THREADY            pid:725013 tid:6 priority:40 policy:1
+t:0x12966541cb CPU:01 THREAD          :THRUNNING          pid:725013 tid:6 priority:40 policy:1
+t:0x12966c880b CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1296756c1f CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:6 priority:40 policy:1
+t:0x129678a7ca CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x1296a1119c CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x1296a1119d CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x1296a1e086 CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x1296ae0045 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x1296ae67ba CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x12976b22b5 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x12976b22b6 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x12976b8a2b CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x1297d092b7 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x1297d435d7 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x12983533cf CPU:00 THREAD          :THREADY            pid:725013 tid:2 priority:30 policy:1
+t:0x12983533d0 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x12983602ba CPU:00 THREAD          :THRUNNING          pid:725013 tid:2 priority:30 policy:1
+t:0x1298422279 CPU:00 THREAD          :THNANOSLEEP        pid:725013 tid:2 priority:30 policy:1
+t:0x12984289ee CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1
+t:0x1298ae7145 CPU:01 THREAD          :THREADY            pid:725013 tid:3 priority:20 policy:2
+t:0x1298ae7146 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0x1298aed8ba CPU:01 THREAD          :THRUNNING          pid:725013 tid:3 priority:20 policy:2
+t:0x129913e147 CPU:01 THREAD          :THNANOSLEEP        pid:725013 tid:3 priority:20 policy:2
+t:0x1299178467 CPU:00 THREAD          :THREADY            pid:725013 tid:1 priority:10 policy:2
+t:0x1299178468 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0x129917e183 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0x129917ebdc CPU:00 THREAD          :THRUNNING          pid:725013 tid:1 priority:10 policy:2
+t:0x129927aebb CPU:00 THREAD          :THDEAD             pid:725013 tid:1 priority:10 policy:2
+t:0x1299281630 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1

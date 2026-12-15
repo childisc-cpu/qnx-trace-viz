@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sample_trace.txt</title>
+<style>
+:root { --bg:#0e131b; --panel:#151b26; --line:#232b3a; --fg:#d7deea; --dim:#8b95ab; --acc:#ffd66a; }
+* { box-sizing: border-box; }
+body { margin:0; padding:18px; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, sans-serif; }
+h1 { font-size:19px; margin:0 0 10px; }
+h2 { font-size:15px; margin:22px 0 8px; color:#aeb9d0; }
+#stats { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:12px; max-width:1100px; }
+#stats .k { color:var(--dim); margin-right:6px; }
+#stats .v { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; margin-right:18px; }
+#toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0 6px; }
+#toolbar button { background:#1c2433; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; font:12.5px ui-monospace,Menlo,Consolas,monospace; }
+#toolbar button:hover { background:#243049; }
+#hint { color:var(--dim); font:12px ui-monospace,Menlo,Consolas,monospace; }
+#pos { color:var(--acc); font:12px ui-monospace,Menlo,Consolas,monospace; margin-left:4px; }
+#scrollwrap { overflow-y:auto; max-height:70vh; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+#tl { display:block; cursor:crosshair; }
+#tip { display:none; position:fixed; z-index:10; background:#1a2230; border:1px solid #3a4661; color:var(--fg); font:11.5px/1.55 ui-monospace,Menlo,Consolas,monospace; padding:8px 10px; border-radius:6px; white-space:pre; pointer-events:none; max-width:360px; }
+#legend { display:flex; flex-wrap:wrap; gap:6px 16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; max-width:1100px; }
+#legend .it { display:flex; align-items:center; gap:6px; font:12px ui-monospace,Menlo,Consolas,monospace; }
+#legend .sw { width:13px; height:13px; border-radius:3px; }
+table { border-collapse:collapse; font:12.5px ui-monospace,Menlo,Consolas,monospace; max-width:1100px; width:100%; }
+th, td { text-align:left; padding:4px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { color:var(--dim); font-weight:normal; }
+tr[data-s]:hover { background:#1c2433; cursor:pointer; }
+tr.sel { background:#2a3448; }
+td.none { color:var(--dim); }
+.foot { color:var(--dim); font:12px ui-monospace,Menlo,Consolas,monospace; margin-top:26px; }
+</style>
+</head>
+<body>
+<h1>sample_trace.txt</h1>
+<div id="stats"><span class="k">duration:</span><span class="v">96.010 ms</span><span class="k">events:</span><span class="v">254 (thread 234, other 20, skipped 0)</span><span class="k">threads:</span><span class="v">11</span><span class="k">cycles/sec:</span><span class="v">2648529944</span><span class="k">tracelogger:</span><span class="v">tracelogger -w -s 3 -f /tmp/rt_demo.kev</span><span class="k">cpu busy:</span><span class="v">CPU00 97.4%  CPU01 98.8% &middot; overall 98.1%</span></div>
+<div id="toolbar">
+<button id="zin">zoom in</button>
+<button id="zout">zoom out</button>
+<button id="fit">fit / reset</button>
+<span id="hint">times in ms relative to trace start &middot; wheel: zoom &middot; drag: pan &middot; hover: details &middot; click a READY row: jump to it</span>
+<span id="pos"></span>
+</div>
+<div id="scrollwrap"><canvas id="tl"></canvas></div>
+<div id="tip"></div>
+<h2>Legend</h2>
+<div id="legend"><span class="it"><span class="sw" style="background:#2fa84f"></span>THRUNNING</span><span class="it"><span class="sw" style="background:#f2a93b"></span>THREADY</span><span class="it"><span class="sw" style="background:#7f8a99"></span>THCREATE</span><span class="it"><span class="sw" style="background:#566070"></span>THDEAD</span><span class="it"><span class="sw" style="background:#b0813e"></span>THJOIN</span><span class="it"><span class="sw" style="background:#d64550"></span>THMUTEX</span><span class="it"><span class="sw" style="background:#8fae4a"></span>THNANOSLEEP</span><span class="it"><span class="sw" style="background:#8a5fb0"></span>THRECEIVE</span><span class="it"><span class="sw" style="background:#b07cc0"></span>THREPLY</span><span class="it"><span class="sw" style="background:#4a7fb5"></span>THSEM</span></div>
+<h2>Long READY waits longer than 1.000 ms (22)</h2>
+<table id="ready">
+<thead><tr><th>#</th><th>thread</th><th>start (ms)</th><th>duration (ms)</th><th>prio</th><th>cpu</th></tr></thead>
+<tbody><tr data-ti="1" data-s="79786227463" data-e="79803442907"><td>1</td><td>idle (1:2)</td><td>61.000</td><td>6.500</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79680310102" data-e="79697501709"><td>2</td><td>idle (1:2)</td><td>21.009</td><td>6.491</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79757093637" data-e="79768747165"><td>3</td><td>idle (1:2)</td><td>50.000</td><td>4.400</td><td>0</td><td>CPU01</td></tr><tr data-ti="7" data-s="79788899829" data-e="79796848068"><td>4</td><td>inv_low (725013:4)</td><td>62.009</td><td>3.001</td><td>10</td><td>CPU01</td></tr><tr data-ti="7" data-s="79682958632" data-e="79690906870"><td>5</td><td>inv_low (725013:4)</td><td>22.009</td><td>3.001</td><td>10</td><td>CPU01</td></tr><tr data-ti="1" data-s="79825955413" data-e="79833901002"><td>6</td><td>idle (1:2)</td><td>76.000</td><td>3.000</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79870980422" data-e="79877866600"><td>7</td><td>idle (1:2)</td><td>93.000</td><td>2.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79771660549" data-e="79778546726"><td>8</td><td>idle (1:2)</td><td>55.500</td><td>2.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79806091438" data-e="79812977615"><td>9</td><td>idle (1:2)</td><td>68.500</td><td>2.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79816685558" data-e="79823571735"><td>10</td><td>idle (1:2)</td><td>72.500</td><td>2.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79849792182" data-e="79856678359"><td>11</td><td>idle (1:2)</td><td>85.000</td><td>2.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79632612727" data-e="79639260537"><td>12</td><td>idle (1:2)</td><td>3.000</td><td>2.510</td><td>0</td><td>CPU01</td></tr><tr data-ti="1" data-s="79659098026" data-e="79665745836"><td>13</td><td>idle (1:2)</td><td>13.000</td><td>2.510</td><td>0</td><td>CPU01</td></tr><tr data-ti="0" data-s="79757093636" data-e="79762920399"><td>14</td><td>idle (1:1)</td><td>50.000</td><td>2.200</td><td>0</td><td>CPU00</td></tr><tr data-ti="0" data-s="79820658353" data-e="79826220265"><td>15</td><td>idle (1:1)</td><td>74.000</td><td>2.100</td><td>0</td><td>CPU00</td></tr><tr data-ti="0" data-s="79656449496" data-e="79661878982"><td>16</td><td>idle (1:1)</td><td>12.000</td><td>2.050</td><td>0</td><td>CPU00</td></tr><tr data-ti="5" data-s="79757093634" data-e="79761887472"><td>17</td><td>rt_periodic (725013:2)</td><td>50.000</td><td>1.810</td><td>30</td><td>CPU00</td></tr><tr data-ti="6" data-s="79757226060" data-e="79761913958"><td>18</td><td>rt_load (725013:3)</td><td>50.050</td><td>1.770</td><td>20</td><td>CPU01</td></tr><tr data-ti="1" data-s="79722662745" data-e="79726900392"><td>19</td><td>idle (1:2)</td><td>37.000</td><td>1.600</td><td>0</td><td>CPU01</td></tr><tr data-ti="9" data-s="79692231135" data-e="79696203930"><td>20</td><td>inv_high (725013:6)</td><td>25.510</td><td>1.500</td><td>40</td><td>CPU01</td></tr><tr data-ti="9" data-s="79798172333" data-e="79802145128"><td>21</td><td>inv_high (725013:6)</td><td>65.510</td><td>1.500</td><td>40</td><td>CPU01</td></tr><tr data-ti="7" data-s="79828627778" data-e="79831278957"><td>22</td><td>inv_low (725013:4)</td><td>77.009</td><td>1.001</td><td>10</td><td>CPU01</td></tr></tbody>
+</table>
+<h2>Threads</h2>
+<table id="threads">
+<thead><tr><th>thread</th><th>pid:tid</th><th>prio max/last</th><th>policy</th><th>running (ms)</th><th>ready (ms)</th><th>blocked (ms)</th><th>cpu %</th><th>switches</th></tr></thead>
+<tbody><tr><td>idle (1:1)</td><td>1:1</td><td>0/0</td><td>SCHED_FIFO</td><td>81.705</td><td>14.295</td><td>0.008</td><td>85.1</td><td>42</td></tr><tr><td>idle (1:2)</td><td>1:2</td><td>0/0</td><td>SCHED_FIFO</td><td>55.988</td><td>40.011</td><td>0.009</td><td>58.3</td><td>26</td></tr><tr><td>data_server (4096:1)</td><td>4096:1</td><td>10/10</td><td>SCHED_RR</td><td>2.450</td><td>0.000</td><td>93.558</td><td>2.6</td><td>24</td></tr><tr><td>data_server_rx (4096:2)</td><td>4096:2</td><td>45/45</td><td>SCHED_FIFO</td><td>5.770</td><td>0.030</td><td>90.208</td><td>6.0</td><td>11</td></tr><tr><td>main (725013:1)</td><td>725013:1</td><td>10/10</td><td>SCHED_RR</td><td>0.876</td><td>0.010</td><td>95.122</td><td>0.9</td><td>6</td></tr><tr><td>rt_periodic (725013:2)</td><td>725013:2</td><td>30/30</td><td>SCHED_FIFO</td><td>2.700</td><td>1.970</td><td>91.338</td><td>2.8</td><td>29</td></tr><tr><td>rt_load (725013:3)</td><td>725013:3</td><td>20/20</td><td>SCHED_RR</td><td>20.000</td><td>1.840</td><td>74.167</td><td>20.8</td><td>26</td></tr><tr><td>inv_low (725013:4)</td><td>725013:4</td><td>10/10</td><td>SCHED_RR</td><td>3.864</td><td>7.636</td><td>84.507</td><td>4.0</td><td>23</td></tr><tr><td>inv_med (725013:5)</td><td>725013:5</td><td>20/20</td><td>SCHED_RR</td><td>8.460</td><td>0.040</td><td>87.507</td><td>8.8</td><td>14</td></tr><tr><td>inv_high (725013:6)</td><td>725013:6</td><td>40/40</td><td>SCHED_FIFO</td><td>1.770</td><td>3.040</td><td>91.197</td><td>1.8</td><td>20</td></tr><tr><td>rcv_monitor (725013:7)</td><td>725013:7</td><td>50/50</td><td>SCHED_FIFO</td><td>4.750</td><td>0.050</td><td>91.207</td><td>4.9</td><td>11</td></tr></tbody>
+</table>
+<div class="foot">Generated by qnx_trace_viz.py &middot; single self-contained HTML file &middot; no external resources.</div>
+<script>window.TRACE = {"title": "sample_trace.txt", "cyclesPerSec": 2648529944, "cyclesIsDefault": false, "traceloggerArgs": "tracelogger -w -s 3 -f /tmp/rt_demo.kev", "startCycles": 79624667401, "endCycles": 79878952496, "readyThresholdMs": 1.0, "stateColors": {"THRUNNING": "#2fa84f", "THREADY": "#f2a93b", "THCREATE": "#7f8a99", "THDEAD": "#566070", "THJOIN": "#b0813e", "THMUTEX": "#d64550", "THNANOSLEEP": "#8fae4a", "THRECEIVE": "#8a5fb0", "THREPLY": "#b07cc0", "THSEM": "#4a7fb5"}, "threads": [{"label": "idle (1:1)", "sub": "prio 0/0 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624672433, 79624693621, "THCREATE", 0, "00"], [79624693621, 79624701568, "THRUNNING", 0, "00"], [79624701568, 79625991402, "THREADY", 0, "00"], [79625991402, 79640555667, "THRUNNING", 0, "00"], [79640555667, 79642147434, "THREADY", 0, "00"], [79642147434, 79651152436, "THRUNNING", 0, "00"], [79651152436, 79652026450, "THREADY", 0, "00"], [79652026450, 79656449496, "THRUNNING", 0, "00"], [79656449496, 79661878982, "THREADY", 0, "00"], [79661878982, 79672338026, "THRUNNING", 0, "00"], [79672338026, 79673929793, "THREADY", 0, "00"], [79673929793, 79677637736, "THRUNNING", 0, "00"], [79677637736, 79678511750, "THREADY", 0, "00"], [79678511750, 79704123035, "THRUNNING", 0, "00"], [79704123035, 79704997049, "THREADY", 0, "00"], [79704997049, 79712065976, "THRUNNING", 0, "00"], [79712065976, 79713684227, "THREADY", 0, "00"], [79713684227, 79730608335, "THRUNNING", 0, "00"], [79730608335, 79731482349, "THREADY", 0, "00"], [79731482349, 79735902745, "THRUNNING", 0, "00"], [79735902745, 79737759365, "THREADY", 0, "00"], [79737759365, 79757093636, "THRUNNING", 0, "00"], [79757093636, 79762920399, "THREADY", 0, "00"], [79762920399, 79767685104, "THRUNNING", 0, "00"], [79767685104, 79769276872, "THREADY", 0, "00"], [79769276872, 79783578934, "THRUNNING", 0, "00"], [79783578934, 79784452948, "THREADY", 0, "00"], [79784452948, 79799467464, "THRUNNING", 0, "00"], [79799467464, 79801059230, "THREADY", 0, "00"], [79801059230, 79810064233, "THRUNNING", 0, "00"], [79810064233, 79810938247, "THREADY", 0, "00"], [79810938247, 79820658353, "THRUNNING", 0, "00"], [79820658353, 79826220265, "THREADY", 0, "00"], [79826220265, 79831249823, "THRUNNING", 0, "00"], [79831249823, 79833106443, "THREADY", 0, "00"], [79833106443, 79836549533, "THRUNNING", 0, "00"], [79836549533, 79837423546, "THREADY", 0, "00"], [79837423546, 79863034832, "THRUNNING", 0, "00"], [79863034832, 79863908846, "THREADY", 0, "00"], [79863908846, 79877890435, "THRUNNING", 0, "00"], [79877890435, 79878952496, "THREADY", 0, "00"], [79878952496, 79878952496, "THRUNNING", 0, "00"]]}, {"label": "idle (1:2)", "sub": "prio 0/0 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624672698, 79624696270, "THCREATE", 0, "00"], [79624696270, 79632612727, "THRUNNING", 0, "01"], [79632612727, 79639260537, "THREADY", 0, "01"], [79639260537, 79659098026, "THRUNNING", 0, "01"], [79659098026, 79665745836, "THREADY", 0, "01"], [79665745836, 79680310102, "THRUNNING", 0, "01"], [79680310102, 79697501709, "THREADY", 0, "01"], [79697501709, 79722662745, "THRUNNING", 0, "01"], [79722662745, 79726900392, "THREADY", 0, "01"], [79726900392, 79757093637, "THRUNNING", 0, "01"], [79757093637, 79768747165, "THREADY", 0, "01"], [79768747165, 79771660549, "THRUNNING", 0, "01"], [79771660549, 79778546726, "THREADY", 0, "01"], [79778546726, 79786227463, "THRUNNING", 0, "01"], [79786227463, 79803442907, "THREADY", 0, "01"], [79803442907, 79806091438, "THRUNNING", 0, "01"], [79806091438, 79812977615, "THREADY", 0, "01"], [79812977615, 79816685558, "THRUNNING", 0, "01"], [79816685558, 79823571735, "THREADY", 0, "01"], [79823571735, 79825955413, "THRUNNING", 0, "01"], [79825955413, 79833901002, "THREADY", 0, "01"], [79833901002, 79849792182, "THRUNNING", 0, "01"], [79849792182, 79856678359, "THREADY", 0, "01"], [79856678359, 79870980422, "THRUNNING", 0, "01"], [79870980422, 79877866600, "THREADY", 0, "01"], [79877866600, 79878952496, "THRUNNING", 0, "01"]]}, {"label": "data_server (4096:1)", "sub": "prio 10/10 \u00c2\u00b7 SCHED_RR", "intervals": [[79624672963, 79624698918, "THCREATE", 10, "00"], [79624698918, 79640558316, "THRECEIVE", 10, "00"], [79640558316, 79641485301, "THRUNNING", 10, "00"], [79641485301, 79641882581, "THREPLY", 10, "00"], [79641882581, 79672340675, "THRECEIVE", 10, "00"], [79672340675, 79673267660, "THRUNNING", 10, "00"], [79673267660, 79673664940, "THREPLY", 10, "00"], [79673664940, 79712068624, "THRECEIVE", 10, "00"], [79712068624, 79712995610, "THRUNNING", 10, "00"], [79712995610, 79713392889, "THREPLY", 10, "00"], [79713392889, 79735905394, "THRECEIVE", 10, "00"], [79735905394, 79736832379, "THRUNNING", 10, "00"], [79736832379, 79737229659, "THREPLY", 10, "00"], [79737229659, 79767687753, "THRECEIVE", 10, "00"], [79767687753, 79768614738, "THRUNNING", 10, "00"], [79768614738, 79769012018, "THSEM", 10, "00"], [79769012018, 79769276871, "THREPLY", 10, "00"], [79769276871, 79799470112, "THRECEIVE", 10, "00"], [79799470112, 79800397098, "THRUNNING", 10, "00"], [79800397098, 79800794377, "THREPLY", 10, "00"], [79800794377, 79831252472, "THRECEIVE", 10, "00"], [79831252472, 79832179457, "THRUNNING", 10, "00"], [79832179457, 79832576737, "THREPLY", 10, "00"], [79832576737, 79878952496, "THRECEIVE", 10, "00"]]}, {"label": "data_server_rx (4096:2)", "sub": "prio 45/45 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624673228, 79624701567, "THCREATE", 45, "00"], [79624701567, 79656449495, "THNANOSLEEP", 45, "00"], [79656449495, 79656475981, "THREADY", 45, "00"], [79656475981, 79661746555, "THRUNNING", 45, "00"], [79661746555, 79757093633, "THNANOSLEEP", 45, "00"], [79757093633, 79757120118, "THREADY", 45, "00"], [79757120118, 79761860987, "THRUNNING", 45, "00"], [79761860987, 79820658352, "THNANOSLEEP", 45, "00"], [79820658352, 79820684837, "THREADY", 45, "00"], [79820684837, 79825955412, "THRUNNING", 45, "00"], [79825955412, 79878952496, "THNANOSLEEP", 45, "00"]]}, {"label": "main (725013:1)", "sub": "prio 10/10 \u00c2\u00b7 SCHED_RR", "intervals": [[79624673492, 79624704215, "THCREATE", 10, "00"], [79624704215, 79625991401, "THRUNNING", 10, "00"], [79625991401, 79877866599, "THJOIN", 10, "00"], [79877866599, 79877893084, "THREADY", 10, "00"], [79877893084, 79878926011, "THRUNNING", 10, "00"], [79878926011, 79878952496, "THDEAD", 10, "00"]]}, {"label": "rt_periodic (725013:2)", "sub": "prio 30/30 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624673757, 79624706864, "THCREATE", 30, "00"], [79624706864, 79651152435, "THNANOSLEEP", 30, "00"], [79651152435, 79651205406, "THREADY", 30, "00"], [79651205406, 79651999965, "THRUNNING", 30, "00"], [79651999965, 79677637735, "THNANOSLEEP", 30, "00"], [79677637735, 79677690705, "THREADY", 30, "00"], [79677690705, 79678485264, "THRUNNING", 30, "00"], [79678485264, 79704123034, "THNANOSLEEP", 30, "00"], [79704123034, 79704176005, "THREADY", 30, "00"], [79704176005, 79704970564, "THRUNNING", 30, "00"], [79704970564, 79730608334, "THNANOSLEEP", 30, "00"], [79730608334, 79730661304, "THREADY", 30, "00"], [79730661304, 79731455863, "THRUNNING", 30, "00"], [79731455863, 79757093634, "THNANOSLEEP", 30, "00"], [79757093634, 79761887472, "THREADY", 30, "00"], [79761887472, 79762682031, "THRUNNING", 30, "00"], [79762682031, 79783578933, "THNANOSLEEP", 30, "00"], [79783578933, 79783631903, "THREADY", 30, "00"], [79783631903, 79784426462, "THRUNNING", 30, "00"], [79784426462, 79810064232, "THNANOSLEEP", 30, "00"], [79810064232, 79810117203, "THREADY", 30, "00"], [79810117203, 79810911762, "THRUNNING", 30, "00"], [79810911762, 79836549532, "THNANOSLEEP", 30, "00"], [79836549532, 79836602502, "THREADY", 30, "00"], [79836602502, 79837397061, "THRUNNING", 30, "00"], [79837397061, 79863034831, "THNANOSLEEP", 30, "00"], [79863034831, 79863087802, "THREADY", 30, "00"], [79863087802, 79863882361, "THRUNNING", 30, "00"], [79863882361, 79878952496, "THNANOSLEEP", 30, "00"]]}, {"label": "rt_load (725013:3)", "sub": "prio 20/20 \u00c2\u00b7 SCHED_RR", "intervals": [[79624674022, 79624709512, "THCREATE", 20, "00"], [79624709512, 79632612726, "THNANOSLEEP", 20, "01"], [79632612726, 79632639211, "THREADY", 20, "01"], [79632639211, 79639260536, "THRUNNING", 20, "01"], [79639260536, 79659098025, "THNANOSLEEP", 20, "01"], [79659098025, 79659124511, "THREADY", 20, "01"], [79659124511, 79665745835, "THRUNNING", 20, "01"], [79665745835, 79757226060, "THNANOSLEEP", 20, "01"], [79757226060, 79761913958, "THREADY", 20, "01"], [79761913958, 79768535283, "THRUNNING", 20, "01"], [79768535283, 79771660548, "THNANOSLEEP", 20, "01"], [79771660548, 79771687033, "THREADY", 20, "01"], [79771687033, 79778308358, "THRUNNING", 20, "01"], [79778308358, 79806091437, "THNANOSLEEP", 20, "01"], [79806091437, 79806117922, "THREADY", 20, "01"], [79806117922, 79812739247, "THRUNNING", 20, "01"], [79812739247, 79816685557, "THNANOSLEEP", 20, "01"], [79816685557, 79816712042, "THREADY", 20, "01"], [79816712042, 79823333367, "THRUNNING", 20, "01"], [79823333367, 79849792181, "THNANOSLEEP", 20, "01"], [79849792181, 79849818667, "THREADY", 20, "01"], [79849818667, 79856439991, "THRUNNING", 20, "01"], [79856439991, 79870980421, "THNANOSLEEP", 20, "01"], [79870980421, 79871006906, "THREADY", 20, "01"], [79871006906, 79877628231, "THRUNNING", 20, "01"], [79877628231, 79878952496, "THNANOSLEEP", 20, "01"]]}, {"label": "inv_low (725013:4)", "sub": "prio 10/10 \u00c2\u00b7 SCHED_RR", "intervals": [[79624674287, 79624712161, "THCREATE", 10, "00"], [79624712161, 79680286265, "THNANOSLEEP", 10, "01"], [79680286265, 79680312750, "THREADY", 10, "01"], [79680312750, 79681634367, "THRUNNING", 10, "01"], [79681634367, 79682166721, "THREADY", 10, "01"], [79682166721, 79682958632, "THRUNNING", 10, "01"], [79682958632, 79690906870, "THREADY", 10, "01"], [79690906870, 79692204651, "THRUNNING", 10, "01"], [79692204651, 79786227464, "THNANOSLEEP", 10, "01"], [79786227464, 79786253948, "THREADY", 10, "01"], [79786253948, 79787575564, "THRUNNING", 10, "01"], [79787575564, 79788107919, "THREADY", 10, "01"], [79788107919, 79788899829, "THRUNNING", 10, "01"], [79788899829, 79796848068, "THREADY", 10, "01"], [79796848068, 79798145848, "THRUNNING", 10, "01"], [79798145848, 79825955414, "THNANOSLEEP", 10, "01"], [79825955414, 79825981897, "THREADY", 10, "01"], [79825981897, 79827038660, "THRUNNING", 10, "01"], [79827038660, 79827571015, "THREADY", 10, "01"], [79827571015, 79828627778, "THRUNNING", 10, "01"], [79828627778, 79831278957, "THREADY", 10, "01"], [79831278957, 79832576738, "THRUNNING", 10, "01"], [79832576738, 79878952496, "THNANOSLEEP", 10, "01"]]}, {"label": "inv_med (725013:5)", "sub": "prio 20/20 \u00c2\u00b7 SCHED_RR", "intervals": [[79624674552, 79624714810, "THCREATE", 20, "00"], [79624714810, 79682934795, "THNANOSLEEP", 20, "01"], [79682934795, 79682961280, "THREADY", 20, "01"], [79682961280, 79690880385, "THRUNNING", 20, "01"], [79690880385, 79722662744, "THNANOSLEEP", 20, "01"], [79722662744, 79722689229, "THREADY", 20, "01"], [79722689229, 79726635539, "THRUNNING", 20, "01"], [79726635539, 79788875993, "THNANOSLEEP", 20, "01"], [79788875993, 79788902478, "THREADY", 20, "01"], [79788902478, 79796821582, "THRUNNING", 20, "01"], [79796821582, 79828603942, "THNANOSLEEP", 20, "01"], [79828603942, 79828630427, "THREADY", 20, "01"], [79828630427, 79831252473, "THRUNNING", 20, "01"], [79831252473, 79878952496, "THNANOSLEEP", 20, "01"]]}, {"label": "inv_high (725013:6)", "sub": "prio 40/40 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624674817, 79624717458, "THCREATE", 40, "00"], [79624717458, 79681610530, "THNANOSLEEP", 40, "01"], [79681610530, 79681637015, "THREADY", 40, "01"], [79681637015, 79682140236, "THRUNNING", 40, "01"], [79682140236, 79692231135, "THMUTEX", 40, "01"], [79692231135, 79696203930, "THREADY", 40, "01"], [79696203930, 79697263342, "THRUNNING", 40, "01"], [79697263342, 79787551728, "THNANOSLEEP", 40, "01"], [79787551728, 79787578213, "THREADY", 40, "01"], [79787578213, 79788081434, "THRUNNING", 40, "01"], [79788081434, 79798172333, "THMUTEX", 40, "01"], [79798172333, 79802145128, "THREADY", 40, "01"], [79802145128, 79803204540, "THRUNNING", 40, "01"], [79803204540, 79827014824, "THNANOSLEEP", 40, "01"], [79827014824, 79827041309, "THREADY", 40, "01"], [79827041309, 79827544530, "THRUNNING", 40, "01"], [79827544530, 79832603222, "THMUTEX", 40, "01"], [79832603222, 79832629707, "THREADY", 40, "01"], [79832629707, 79833689119, "THRUNNING", 40, "01"], [79833689119, 79878952496, "THNANOSLEEP", 40, "01"]]}, {"label": "rcv_monitor (725013:7)", "sub": "prio 50/50 \u00c2\u00b7 SCHED_FIFO", "intervals": [[79624675082, 79624720107, "THCREATE", 50, "00"], [79624720107, 79692204650, "THNANOSLEEP", 50, "00"], [79692204650, 79692257620, "THREADY", 50, "01"], [79692257620, 79696177444, "THRUNNING", 50, "01"], [79696177444, 79757093635, "THNANOSLEEP", 50, "01"], [79757093635, 79757120119, "THREADY", 50, "01"], [79757120119, 79761860988, "THRUNNING", 50, "01"], [79761860988, 79798145847, "THNANOSLEEP", 50, "01"], [79798145847, 79798198818, "THREADY", 50, "01"], [79798198818, 79802118642, "THRUNNING", 50, "01"], [79802118642, 79878952496, "THNANOSLEEP", 50, "01"]]}]};</script>
+<script>
+(function () {
+'use strict';
+var T = window.TRACE;
+var cv = document.getElementById('tl');
+var wrap = document.getElementById('scrollwrap');
+var tip = document.getElementById('tip');
+var pos = document.getElementById('pos');
+var ctx = cv.getContext('2d');
+var GUT = 220, LANE = 28, AXIS = 30;
+var view = { s: T.startCycles, e: T.endCycles };
+var hl = null;
+var W = 0, H = 0, dpr = 1;
+var drag = null;
+
+function msOf(c) { return (c - T.startCycles) * 1000 / T.cyclesPerSec; }
+function fmt(n) { return (Math.round(n * 1000) / 1000).toFixed(3); }
+function durC() { return Math.max(1, view.e - view.s); }
+function minSpan() { return Math.max(1, (T.endCycles - T.startCycles) / 1000000); }
+function plotW() { return Math.max(1, W - GUT); }
+function xOf(c) { return GUT + (c - view.s) * plotW() / durC(); }
+function cOf(x) { return view.s + (x - GUT) * durC() / plotW(); }
+
+function resize() {
+    dpr = window.devicePixelRatio || 1;
+    W = wrap.clientWidth;
+    H = AXIS + T.threads.length * LANE;
+    cv.width = Math.max(1, Math.floor(W * dpr));
+    cv.height = Math.max(1, Math.floor(H * dpr));
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function niceStep(span) {
+    var raw = span / 10;
+    var p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var m = [1, 2, 5, 10];
+    for (var i = 0; i < m.length; i++) {
+        if (m[i] * p >= raw) { return m[i] * p; }
+    }
+    return 10 * p;
+}
+
+function clip(s, maxw) {
+    if (!s) { return ''; }
+    if (ctx.measureText(s).width <= maxw) { return s; }
+    var out = s + '..';
+    while (s.length > 1 && ctx.measureText(out).width > maxw) {
+        s = s.slice(0, -1);
+        out = s + '..';
+    }
+    return out;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0e131b';
+    ctx.fillRect(0, 0, W, H);
+    ctx.font = '11px monospace';
+    var spanMs = msOf(view.e) - msOf(view.s);
+    if (spanMs <= 0) { spanMs = 1; }
+    var step = niceStep(spanMs);
+    var dec = step < 0.01 ? 3 : (step < 0.1 ? 2 : (step < 1 ? 1 : 0));
+    var tm = Math.ceil(msOf(view.s) / step) * step;
+    ctx.fillStyle = '#8b95ab';
+    ctx.fillText('t (ms)', 6, 18);
+    for (; tm <= msOf(view.e) + 1e-9; tm += step) {
+        var c = T.startCycles + tm * T.cyclesPerSec / 1000;
+        var x = Math.round(xOf(c)) + 0.5;
+        if (x < GUT) { continue; }
+        ctx.strokeStyle = '#232b3a';
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+        ctx.fillStyle = '#8b95ab';
+        ctx.fillText(tm.toFixed(dec), x + 3, 18);
+    }
+    for (var i = 0; i < T.threads.length; i++) {
+        var th = T.threads[i], y = AXIS + i * LANE;
+        if (i % 2) {
+            ctx.fillStyle = 'rgba(255,255,255,0.02)';
+            ctx.fillRect(GUT, y, W - GUT, LANE);
+        }
+        ctx.fillStyle = '#c9d3e6';
+        ctx.fillText(clip(th.label, GUT - 12), 6, y + 12);
+        ctx.font = '9px monospace';
+        ctx.fillStyle = '#6f7c95';
+        ctx.fillText(clip(th.sub, GUT - 12), 6, y + 24);
+        ctx.font = '11px monospace';
+        var ivs = th.intervals;
+        for (var k = 0; k < ivs.length; k++) {
+            var iv = ivs[k];
+            if (iv[1] < view.s || iv[0] > view.e) { continue; }
+            var x1 = xOf(iv[0]), x2 = xOf(iv[1]);
+            if (x2 - x1 < 0.4) { x2 = x1 + 0.4; }
+            ctx.fillStyle = T.stateColors[iv[2]] || '#6b7280';
+            ctx.fillRect(x1, y + 4, x2 - x1, LANE - 9);
+        }
+    }
+    if (hl) {
+        var hy = AXIS + hl.ti * LANE;
+        var hx1 = xOf(hl.s), hx2 = xOf(hl.e);
+        if (hx2 - hx1 < 3) { hx1 -= 1.5; hx2 += 1.5; }
+        ctx.fillStyle = 'rgba(255,214,102,0.07)';
+        ctx.fillRect(hx1, AXIS, hx2 - hx1, H - AXIS);
+        ctx.strokeStyle = '#ffd66a';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(hx1 - 1, hy + 2, hx2 - hx1 + 2, LANE - 4);
+        ctx.lineWidth = 1;
+    }
+}
+
+function applyView(ns, ne) {
+    var ms2 = minSpan();
+    if (ne - ns < ms2) {
+        var mid = (ns + ne) / 2;
+        ns = mid - ms2 / 2;
+        ne = mid + ms2 / 2;
+    }
+    if (ns < T.startCycles) { ne += T.startCycles - ns; ns = T.startCycles; }
+    if (ne > T.endCycles) { ns -= ne - T.endCycles; ne = T.endCycles; }
+    if (ns < T.startCycles) { ns = T.startCycles; }
+    view.s = ns;
+    view.e = Math.max(Math.min(ne, T.endCycles), ns);
+    draw();
+}
+
+function zoomAt(c, f) {
+    applyView(c - (c - view.s) * f, c + (view.e - c) * f);
+}
+
+document.getElementById('zin').onclick = function () {
+    zoomAt((view.s + view.e) / 2, 0.8);
+};
+document.getElementById('zout').onclick = function () {
+    zoomAt((view.s + view.e) / 2, 1.25);
+};
+document.getElementById('fit').onclick = function () {
+    view.s = T.startCycles;
+    view.e = T.endCycles;
+    hl = null;
+    clearSel();
+    draw();
+};
+
+cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var r = cv.getBoundingClientRect();
+    zoomAt(cOf(e.clientX - r.left), e.deltaY > 0 ? 1.25 : 0.8);
+}, { passive: false });
+
+cv.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) { return; }
+    drag = { x: e.clientX, s: view.s, e: view.e };
+    cv.setPointerCapture(e.pointerId);
+});
+
+function hit(px, py) {
+    var ti = Math.floor((py - AXIS) / LANE);
+    if (ti < 0 || ti >= T.threads.length || px < GUT) { return null; }
+    var t = cOf(px);
+    var ivs = T.threads[ti].intervals;
+    var best = null, bd = Infinity;
+    for (var k = 0; k < ivs.length; k++) {
+        var iv = ivs[k];
+        if (t >= iv[0] && t < iv[1]) { best = iv; bd = 0; break; }
+        var d = Math.min(Math.abs(t - iv[0]), Math.abs(t - iv[1]));
+        if (d < bd) { bd = d; best = iv; }
+    }
+    if (!best) { return null; }
+    if (bd > 0 && bd * plotW() / durC() > 5) { return null; }
+    return { ti: ti, iv: best };
+}
+
+function showTip(e, h) {
+    var iv = h.iv, th = T.threads[h.ti];
+    var lines = [
+        th.label,
+        'state     ' + iv[2],
+        'start     ' + fmt(msOf(iv[0])) + ' ms',
+        'end       ' + fmt(msOf(iv[1])) + ' ms',
+        'duration  ' + fmt(msOf(iv[1]) - msOf(iv[0])) + ' ms',
+        'priority  ' + (iv[3] == null ? '-' : iv[3]),
+        'cpu       ' + (iv[4] == null ? '-' : 'CPU' + iv[4])
+    ];
+    tip.textContent = lines.join('\n');
+    tip.style.display = 'block';
+    var tw = tip.offsetWidth, th2 = tip.offsetHeight;
+    var x = e.clientX + 16, y = e.clientY + 14;
+    if (x + tw > window.innerWidth - 8) { x = e.clientX - tw - 14; }
+    if (y + th2 > window.innerHeight - 8) { y = e.clientY - th2 - 12; }
+    if (x < 8) { x = 8; }
+    if (y < 8) { y = 8; }
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+}
+
+function hideTip() { tip.style.display = 'none'; }
+
+cv.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect();
+    var px = e.clientX - r.left, py = e.clientY - r.top;
+    if (drag) {
+        var dc = (drag.e - drag.s) / plotW() * (drag.x - e.clientX);
+        applyView(drag.s + dc, drag.e + dc);
+        hideTip();
+        return;
+    }
+    pos.textContent = 't = ' + fmt(msOf(cOf(px))) + ' ms';
+    var h = hit(px, py);
+    if (h) { showTip(e, h); } else { hideTip(); }
+});
+cv.addEventListener('pointerup', function () { drag = null; });
+cv.addEventListener('pointercancel', function () { drag = null; });
+cv.addEventListener('pointerleave', function () { hideTip(); });
+
+var rows = Array.prototype.slice.call(
+    document.querySelectorAll('#ready tbody tr[data-s]'));
+
+function clearSel() {
+    for (var i = 0; i < rows.length; i++) { rows[i].className = ''; }
+}
+
+for (var ri = 0; ri < rows.length; ri++) {
+    rows[ri].addEventListener('click', (function (row) {
+        return function () {
+            clearSel();
+            row.className = 'sel';
+            var ti = parseInt(row.getAttribute('data-ti'), 10);
+            var s = parseInt(row.getAttribute('data-s'), 10);
+            var ee = parseInt(row.getAttribute('data-e'), 10);
+            var pad = Math.max((ee - s) * 4,
+                               (T.endCycles - T.startCycles) / 200);
+            hl = { ti: ti, s: s, e: ee };
+            applyView(s - pad, ee + pad);
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+    })(rows[ri]));
+}
+
+window.addEventListener('resize', function () { resize(); draw(); });
+resize();
+draw();
+})();
+</script>
+</body>
+</html>
